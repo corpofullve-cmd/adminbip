@@ -1,0 +1,43 @@
+<%- include('../partials/head', { title }) %>
+<div class="flex min-h-screen items-center justify-center bg-surface-950 px-4">
+  <div class="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:grid-cols-2">
+    <div class="hidden bg-gradient-to-br from-brand-700 via-brand-600 to-surface-950 p-10 text-white lg:flex lg:flex-col lg:justify-between">
+      <div>
+        <p class="text-sm uppercase tracking-[0.3em] text-white/70">License Management</p>
+        <h1 class="mt-4 text-4xl font-semibold leading-tight">Administra sitios, licencias y validaciones desde un único centro.</h1>
+      </div>
+      <div class="space-y-3 text-sm text-white/80">
+        <p>Control de activación y suspensión.</p>
+        <p>Validación segura con API REST.</p>
+        <p>Dashboard limpio, profesional y rápido.</p>
+      </div>
+    </div>
+    <div class="flex items-center justify-center p-8 sm:p-12">
+      <div class="w-full max-w-md">
+        <p class="text-sm font-medium uppercase tracking-[0.3em] text-brand-600">Acceso interno</p>
+        <h2 class="mt-3 text-3xl font-semibold text-slate-900">Inicia sesión</h2>
+        <p class="mt-2 text-sm text-slate-500">Utiliza las credenciales del administrador configurado en tu archivo de entorno.</p>
+        <div class="mt-8">
+          <%- include('../partials/flash', { flash }) %>
+        </div>
+        <form action="/login" method="POST" class="mt-6 space-y-4">
+          <div>
+            <label class="mb-2 block text-sm font-medium text-slate-700">Correo</label>
+            <input class="input" type="email" name="email" placeholder="admin@example.com" required />
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-medium text-slate-700">Contraseña</label>
+            <input class="input" type="password" name="password" placeholder="••••••••" required />
+          </div>
+          <button class="btn-primary w-full" type="submit">Entrar al dashboard</button>
+        </form>
+        <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+          <p><strong>Email:</strong> <code>admin@example.com</code></p>
+          <p class="mt-1"><strong>Password:</strong> <code>admin123456</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

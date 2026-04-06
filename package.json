@@ -1,0 +1,37 @@
+{
+  "name": "windsurf-project",
+  "version": "1.0.0",
+  "description": "License Management System built with Express, EJS, Tailwind CSS, and SQLite",
+  "main": "app.js",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "build:css": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./public/css/app.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./public/css/app.css --watch",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.8.0",
+    "dotenv": "^17.4.1",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.2",
+    "express-session": "^1.19.0",
+    "helmet": "^8.1.0",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^4.2.2"
+  }
+}

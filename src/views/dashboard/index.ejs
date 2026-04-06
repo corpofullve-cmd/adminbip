@@ -1,0 +1,47 @@
+<%- include('../partials/shell-start', { title, currentUser, currentPath, flash }) %>
+<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+  <div class="card p-5"><p class="text-sm text-slate-500">Sitios activos</p><h3 class="mt-3 text-3xl font-semibold text-slate-900"><%= metrics.activeSites %></h3></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">Suspendidas</p><h3 class="mt-3 text-3xl font-semibold text-slate-900"><%= metrics.suspendedLicenses %></h3></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">Por vencer</p><h3 class="mt-3 text-3xl font-semibold text-slate-900"><%= metrics.expiringSoon %></h3></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">Clientes</p><h3 class="mt-3 text-3xl font-semibold text-slate-900"><%= metrics.clients %></h3></div>
+  <div class="card p-5"><p class="text-sm text-slate-500">Facturación mensual</p><h3 class="mt-3 text-3xl font-semibold text-slate-900"><%= helpers.formatCurrency(metrics.monthlyRevenue) %></h3></div>
+</div>
+<div class="mt-8 grid gap-6 xl:grid-cols-2">
+  <section class="card overflow-hidden">
+    <div class="border-b border-slate-200 px-6 py-4"><h3 class="text-lg font-semibold text-slate-900">Licencias recientes</h3></div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-6 py-3">Cliente</th><th class="px-6 py-3">Dominio</th><th class="px-6 py-3">Plan</th><th class="px-6 py-3">Estado</th></tr></thead>
+        <tbody>
+          <% recentLicenses.forEach((license) => { const visual = helpers.getLicenseVisualStatus(license); %>
+            <tr class="border-t border-slate-100">
+              <td class="px-6 py-4"><div class="font-medium text-slate-900"><%= license.company %></div><div class="text-xs text-slate-500"><%= license.client_name %></div></td>
+              <td class="px-6 py-4 text-slate-700"><%= license.domain %></td>
+              <td class="px-6 py-4 text-slate-700"><%= license.plan_name %></td>
+              <td class="px-6 py-4"><span class="badge-<%= visual.tone %>"><%= visual.label %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card overflow-hidden">
+    <div class="border-b border-slate-200 px-6 py-4"><h3 class="text-lg font-semibold text-slate-900">Pagos recientes</h3></div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-6 py-3">Empresa</th><th class="px-6 py-3">Monto</th><th class="px-6 py-3">Método</th><th class="px-6 py-3">Fecha</th></tr></thead>
+        <tbody>
+          <% recentPayments.forEach((payment) => { %>
+            <tr class="border-t border-slate-100">
+              <td class="px-6 py-4 text-slate-700"><%= payment.company %></td>
+              <td class="px-6 py-4 font-medium text-slate-900"><%= helpers.formatCurrency(payment.amount, payment.currency) %></td>
+              <td class="px-6 py-4 text-slate-700"><%= payment.payment_method %></td>
+              <td class="px-6 py-4 text-slate-700"><%= helpers.formatDate(payment.paid_at) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include('../partials/shell-end') %>

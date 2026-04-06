@@ -1,0 +1,43 @@
+<%- include('../partials/shell-start', { title, currentUser, currentPath, flash }) %>
+<div class="grid gap-6 xl:grid-cols-[380px_1fr]">
+  <section class="card p-6">
+    <h3 class="text-lg font-semibold text-slate-900">Nueva licencia</h3>
+    <form action="/licenses" method="POST" class="mt-6 space-y-4">
+      <select class="input" name="client_id" required>
+        <option value="">Selecciona cliente</option>
+        <% clients.forEach((client) => { %><option value="<%= client.id %>"><%= client.company %> - <%= client.name %></option><% }) %>
+      </select>
+      <select class="input" name="plan_id" required>
+        <option value="">Selecciona plan</option>
+        <% plans.forEach((plan) => { %><option value="<%= plan.id %>"><%= plan.name %></option><% }) %>
+      </select>
+      <input class="input" name="domain" placeholder="dominio.com" required />
+      <textarea class="input min-h-28" name="notes" placeholder="Notas internas"></textarea>
+      <button class="btn-primary w-full" type="submit">Emitir licencia</button>
+    </form>
+  </section>
+  <section class="card overflow-hidden">
+    <div class="border-b border-slate-200 px-6 py-4"><h3 class="text-lg font-semibold text-slate-900">Licencias registradas</h3></div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-6 py-3">Sitio</th><th class="px-6 py-3">Licencia</th><th class="px-6 py-3">Vence</th><th class="px-6 py-3">Estado</th><th class="px-6 py-3">Acción</th></tr></thead>
+        <tbody>
+          <% licenses.forEach((license) => { const visual = helpers.getLicenseVisualStatus(license); %>
+            <tr class="border-t border-slate-100 align-top">
+              <td class="px-6 py-4"><div class="font-medium text-slate-900"><%= license.domain %></div><div class="text-xs text-slate-500"><%= license.company %> · <%= license.plan_name %></div></td>
+              <td class="px-6 py-4"><div class="font-mono text-xs text-slate-800"><%= license.license_key %></div><div class="mt-1 text-xs text-slate-500">Token: <%= license.verification_token %></div></td>
+              <td class="px-6 py-4 text-slate-700"><%= license.expires_at ? helpers.formatDate(license.expires_at) : 'Vitalicia' %></td>
+              <td class="px-6 py-4"><span class="badge-<%= visual.tone %>"><%= visual.label %></span></td>
+              <td class="px-6 py-4">
+                <form action="/licenses/<%= license.id %>/toggle" method="POST">
+                  <button class="<%= license.status === 'suspended' ? 'btn-primary' : 'btn-secondary' %>" type="submit"><%= license.status === 'suspended' ? 'Activar' : 'Suspender' %></button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include('../partials/shell-end') %>

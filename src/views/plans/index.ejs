@@ -1,0 +1,29 @@
+<%- include('../partials/shell-start', { title, currentUser, currentPath, flash }) %>
+<div class="grid gap-6 xl:grid-cols-[360px_1fr]">
+  <section class="card p-6">
+    <h3 class="text-lg font-semibold text-slate-900">Nuevo plan</h3>
+    <form action="/plans" method="POST" class="mt-6 space-y-4">
+      <input class="input" name="name" placeholder="Nombre del plan" required />
+      <input class="input" name="duration_days" type="number" min="1" placeholder="Duración en días" />
+      <input class="input" name="price" type="number" min="0" step="0.01" placeholder="Precio" required />
+      <textarea class="input min-h-28" name="description" placeholder="Descripción"></textarea>
+      <label class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 text-sm text-slate-700"><input type="checkbox" name="is_lifetime" value="1" /> Plan vitalicio</label>
+      <button class="btn-primary w-full" type="submit">Guardar plan</button>
+    </form>
+  </section>
+  <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <% plans.forEach((plan) => { %>
+      <article class="card p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div><h3 class="text-lg font-semibold text-slate-900"><%= plan.name %></h3><p class="mt-1 text-sm text-slate-500"><%= plan.description || 'Sin descripción' %></p></div>
+          <span class="<%= plan.is_active ? 'badge-emerald' : 'badge-slate' %>"><%= plan.is_active ? 'Activo' : 'Inactivo' %></span>
+        </div>
+        <div class="mt-6 space-y-2 text-sm text-slate-600">
+          <p><strong>Duración:</strong> <%= plan.is_lifetime ? 'Vitalicia' : `${plan.duration_days} días` %></p>
+          <p><strong>Precio:</strong> <%= helpers.formatCurrency(plan.price) %></p>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+</div>
+<%- include('../partials/shell-end') %>

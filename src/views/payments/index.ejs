@@ -1,0 +1,37 @@
+<%- include('../partials/shell-start', { title, currentUser, currentPath, flash }) %>
+<div class="grid gap-6 xl:grid-cols-[380px_1fr]">
+  <section class="card p-6">
+    <h3 class="text-lg font-semibold text-slate-900">Registrar pago</h3>
+    <form action="/payments" method="POST" class="mt-6 space-y-4">
+      <select class="input" name="client_id" required><option value="">Selecciona cliente</option><% clients.forEach((client) => { %><option value="<%= client.id %>"><%= client.company %></option><% }) %></select>
+      <select class="input" name="license_id"><option value="">Licencia opcional</option><% licenses.forEach((license) => { %><option value="<%= license.id %>"><%= license.domain %></option><% }) %></select>
+      <input class="input" name="amount" type="number" min="0" step="0.01" placeholder="Monto" required />
+      <div class="grid grid-cols-2 gap-4"><input class="input" name="currency" value="USD" placeholder="Moneda" /><input class="input" name="payment_method" placeholder="Método de pago" required /></div>
+      <input class="input" name="reference" placeholder="Referencia" />
+      <select class="input" name="status"><option value="paid">Pagado</option><option value="pending">Pendiente</option><option value="failed">Fallido</option></select>
+      <input class="input" name="paid_at" type="datetime-local" />
+      <textarea class="input min-h-28" name="notes" placeholder="Notas"></textarea>
+      <button class="btn-primary w-full" type="submit">Guardar pago</button>
+    </form>
+  </section>
+  <section class="card overflow-hidden">
+    <div class="border-b border-slate-200 px-6 py-4"><h3 class="text-lg font-semibold text-slate-900">Historial de pagos</h3></div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-6 py-3">Cliente</th><th class="px-6 py-3">Sitio</th><th class="px-6 py-3">Monto</th><th class="px-6 py-3">Estado</th><th class="px-6 py-3">Fecha</th></tr></thead>
+        <tbody>
+          <% payments.forEach((payment) => { %>
+            <tr class="border-t border-slate-100">
+              <td class="px-6 py-4 text-slate-700"><%= payment.company %></td>
+              <td class="px-6 py-4 text-slate-700"><%= payment.domain || '—' %></td>
+              <td class="px-6 py-4 font-medium text-slate-900"><%= helpers.formatCurrency(payment.amount, payment.currency) %></td>
+              <td class="px-6 py-4"><span class="<%= payment.status === 'paid' ? 'badge-emerald' : payment.status === 'pending' ? 'badge-amber' : 'badge-red' %>"><%= payment.status %></span></td>
+              <td class="px-6 py-4 text-slate-700"><%= helpers.formatDate(payment.paid_at) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<%- include('../partials/shell-end') %>

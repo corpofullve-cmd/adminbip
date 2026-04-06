@@ -1,0 +1,33 @@
+<%- include('head', { title }) %>
+<div class="min-h-screen bg-slate-100">
+  <div class="flex min-h-screen">
+    <aside class="hidden w-72 bg-surface-950 px-6 py-8 text-white lg:block">
+      <div class="mb-10">
+        <div class="text-xs uppercase tracking-[0.3em] text-slate-400">LMS</div>
+        <h1 class="mt-2 text-2xl font-semibold">License Control</h1>
+      </div>
+      <nav class="space-y-2 text-sm">
+        <a href="/dashboard" class="block rounded-xl px-4 py-3 <%= currentPath === '/dashboard' ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' %>">Dashboard</a>
+        <a href="/clients" class="block rounded-xl px-4 py-3 <%= currentPath === '/clients' ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' %>">Clientes</a>
+        <a href="/plans" class="block rounded-xl px-4 py-3 <%= currentPath === '/plans' ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' %>">Planes</a>
+        <a href="/licenses" class="block rounded-xl px-4 py-3 <%= currentPath === '/licenses' ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' %>">Licencias</a>
+        <a href="/payments" class="block rounded-xl px-4 py-3 <%= currentPath === '/payments' ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' %>">Facturación</a>
+      </nav>
+    </aside>
+    <main class="flex-1 px-4 py-6 sm:px-6 lg:px-10">
+      <div class="mb-6 flex flex-col gap-4 rounded-2xl bg-white px-6 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm text-slate-500">Panel interno</p>
+          <h2 class="text-2xl font-semibold text-slate-900"><%= title %></h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <p class="text-sm font-medium text-slate-900"><%= currentUser ? currentUser.name : '' %></p>
+            <p class="text-xs text-slate-500"><%= currentUser ? currentUser.email : '' %></p>
+          </div>
+          <form action="/logout" method="POST">
+            <button class="btn-secondary" type="submit">Salir</button>
+          </form>
+        </div>
+      </div>
+      <%- include('flash', { flash }) %>
